@@ -20,3 +20,4 @@ def split_dataframe(df, size: int=1_000_000):
     for i in range(n_parts):
         result.append(df[i*size:(i+1)*size])
     return result
+
