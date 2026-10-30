@@ -20,6 +20,7 @@ def gtfs_trip_shapes(gtfs_path: str, output_path: str='trip_shapes.gpkg'):
     routes = pd.merge(routes, agency, on='agency_id', how='left')
     trips = pd.merge(trips, routes[['route_id', 'route_short_name', 'agency_name']], on='route_id', how='left')
     # Shapes to points
+    shapes = shapes.sort_values(['shape_id', 'shape_pt_sequence'])
     geom = gpd.points_from_xy(shapes['shape_pt_lon'], shapes['shape_pt_lat'])
     shapes = gpd.GeoDataFrame(shapes, geometry=geom)
     # Points to lines

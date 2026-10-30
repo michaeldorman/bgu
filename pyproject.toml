@@ -2,12 +2,14 @@
 requires = [
     "hatchling >= 1.26",
     "pandas >= 3.0.0",
+    "geopandas >= 1.1.0",
+    "rasterio >= 1.4.0",
 ]
 build-backend = "hatchling.build"
 
 [project]
 name = "bgu"
-version = "0.0.3"
+version = "0.0.4"
 authors = [
   { name="Michael Dorman", email="dorman@post.bgu.ac.il" },
 ]
